@@ -32,6 +32,8 @@ bool IsGlass(const ImGuiWindow& window, const State& state) {
   if (state.marked.contains(window.ID)) return true;
   if (!state.config.all_windows) return false;
   const ImGuiWindowFlags flags = window.Flags;
+  // A tooltip takes no input, but floats over busy content and needs its plane to be read.
+  if ((flags & ImGuiWindowFlags_Tooltip) != 0) return true;
   // Child windows sit on their parent's glass.
   if ((flags & ImGuiWindowFlags_ChildWindow) != 0 && !Floating(window)) return false;
   // Windows without a background, and overlays that take no input at all, aren't panels. NoInputs is three flags and
